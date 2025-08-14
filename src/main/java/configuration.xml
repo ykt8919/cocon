@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+	<properties resource="db.properties" />
+	<typeAliases>
+		<typeAlias alias="member" type="cocon.model.Member" />
+		<typeAlias alias="product" type="cocon.model.Product" />
+		<typeAlias alias="project" type="cocon.model.Project" />
+		<typeAlias alias="favorite" type="cocon.model.Favorite" />
+		<typeAlias alias="review" type="cocon.model.Review" />
+<!-- 	
+		<typeAlias alias="chatmsg" type="cocon.model.Chatmsg" />
+ -->
+	</typeAliases>
+	<environments default="development">
+		<environment id="development">
+		    <!-- 1.트랜잭션 관리자 -->
+			<transactionManager type="JDBC" />
+		    <!-- 2.데이터베이스 설정, 위에 표시된 resource="db.properties"에서 읽어옴 -->
+			<dataSource type="POOLED">
+				<property name="driver" value="${driver}" />
+				<property name="url" value="${url}" />
+				<property name="username" value="${username}" />
+				<property name="password" value="${password}" />
+			</dataSource>
+		</environment>
+	</environments>
+    <!-- 3.맵퍼정보 설정 -->
+	<mappers>
+		<mapper resource="member.xml" />
+		<mapper resource="product.xml" />
+		<mapper resource="project.xml" />
+		<mapper resource="favorite.xml" />
+		<mapper resource="review.xml" />
+<!-- 	
+		<mapper resource="chatmsg.xml" />
+ -->
+	</mappers>
+</configuration>

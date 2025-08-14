@@ -1,0 +1,356 @@
+/* 마이페이지 메뉴 데코레이터 스타일 시작*/
+
+div#mypage_center_wrap {
+	width: 1200px;
+	min-height: 508px;
+	position: relative;
+	left: 50%;
+	margin-left: -600px;
+	margin-top: 100px;
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	justify-content: space-between;
+}
+/* body {
+	background: #e0e0e0;
+} */
+div#myMenu_wrap {
+	width: 240px;
+	height: 508px;
+	display: flex;
+	flex-direction: column;
+	flex-wrap: wrap;
+	align-content: center;
+	justify-content: space-around;
+	padding: 16px;
+	box-sizing: border-box;
+/* 	background: #9fa6b2; */
+}
+section#profile_preview	{
+	width: 116px;
+	height: 132px;
+	display: flex;
+	flex-wrap: wrap;
+	flex-direction: column;
+	justify-content: space-between;
+	position: relative;
+	left: 50%;
+	margin-left: -58px;
+}
+div#profile_preImg {
+	width: 100px;
+	height: 100px;
+	border-radius: 50px;
+	background: url("../images/defprofile.jpg") no-repeat center/cover;
+	border: 2px solid white;
+	position: relative;
+	left: 50%;
+	margin-left: -50px;
+}
+div#profile_pretext {
+	width:100%;
+	height:auto;
+	display:flex;
+	flex-wrap:wrap;
+	flex-direction: row;
+	justify-content: center;
+	gap: 4px;
+}
+div#profile_pretext p#profile_pre_nname {
+	width: 80px;
+	height:18px;
+	text-align: center;
+	background: white;
+	border-radius: 2px;
+}
+div#profile_pretext p#profile_pre_exper {
+	width: 28px;
+	height:18px;
+	text-align: center;
+	border: 1px solid white;
+	border-radius: 4px;
+	box-sizing: border-box;
+	font-size: 14px;
+	color: white;
+	line-height: 14px;
+	background: #646464;
+}
+ul#myMenu {
+	width: 100%;
+	height:auto;
+	display: flex;
+	flex-direction: column;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+ul#myMenu li {
+	width: 100%;
+	height: 34px;
+	background: white;
+	text-align: center;
+	font : normal 16px/34px "pretendard";
+	border-radius: 4px;
+}
+ul#myMenu li>a {
+	width: 100%;
+	height: 100%;
+}
+div#mymenu_logo_wrap {
+	width: 100%;
+	height: 100px;
+}
+div#mymenu_logo {
+	width: 100px;
+	height: 30px;
+	background: url("/cocon/images/logo.png") no-repeat center/cover;
+	position: relative;
+	left: 108px;
+	top: 84px;
+}
+
+/* 데코레이터 스타일 끝 */
+/* 컨텐츠랩 공통 스타일 시작*/
+
+section#myMenu_content_wrap {
+	width: 800px;
+	min-height: 580px;
+	padding:24px;
+	box-sizing: border-box;
+/* 	background: #9fa6b2; */
+}
+h2 {
+	width: 100%;
+	height: 32px;
+	margin-bottom: 16px;
+	font-size: 24px;
+}
+
+/* 컨텐츠랩 공통 스타일 끝*/
+/* 프로필 및 회원정보 수정 스타일 시작 */
+
+div#profile_card {
+	width: 800px;
+	height: 336px;
+	position: relative;
+	left: 50%;
+	margin-left: -400px;
+	margin-bottom: 24px;
+	background: #e5e5e5;
+	border-radius: 12px;
+	padding: 16px;
+	box-sizing: border-box;
+	display: flex;
+	flex-wrap: wrap;
+	flex-direction: row;
+	justify-content: space-between;
+}
+div#profile_img {
+	width: 200px;
+	height: 200px;
+	background: url("/cocon/images/defprofile.jpg") no-repeat center/cover;
+	border-radius: 100px;
+	float: left;
+	position: relative;
+}
+button#profile_img_change {
+	width: 88px;
+	height: 32px;
+	border: none;
+	border-radius: 8px;
+	position: relative;
+	left:50%;
+	top:50%;
+	margin-left: -44px;
+	margin-top: -16px;
+}
+div#profile_text {
+	width: 480px;
+	height: 280px;
+	display: flex;
+	flex-wrap: wrap;
+	flex-direction: column;
+	align-content: space-between;
+}
+div#profile_developer_f_wrap {
+	width: 100%;
+	height: 40px;
+	display:flex;
+	flex-wrap:wrap;
+	flex-direction:row;
+	margin-bottom: 12px;
+}
+div#profile_exper_wrap {
+	width: 120px;
+	height: 32px;
+	font: normal 16px/32px 'pretendard';
+}
+input#profile_exper {
+	width: 40px;
+	height: 32px;
+	border-radius: 8px;
+	background: white;
+	float: left;
+}
+div#profile_developer_f {
+	width: 92px;
+	height: 32px;
+}
+select#developer_select {
+	width: 100%;
+	height: 100%;
+	border: none;
+	font: normal 14px/16px 'pretendard';
+	border-radius: 8px;
+	background: white;
+}
+div#profile_nname {
+	width: 100%;
+	height: 32px;
+	display: flex;
+	flex-wrap: wrap;
+	flex-direction: row;
+	margin-bottom: 12px;
+}
+div#profile_nname p {
+	width: 80px;
+	height: 100%;
+	text-align: center;
+	font: normal 16px/32px 'pretendard';
+}
+input#nname_edit {
+	border: none;
+	background: white;
+	border-radius: 4px;
+	width: 200px;
+	height: 100%;
+	padding-left: 12px;
+	box-sizing: border-box;
+}
+div#profile_intro {
+	width: 100%;
+	height: 180px;
+	display: flex;
+	flex-wrap: wrap;
+	flex-direction: row;
+}
+div#profile_intro p {
+	width: 80px;
+	height: 100%;
+	text-align: center;
+	font: normal 16px/148px 'pretendard';
+}
+textarea#intro_edit {
+	width: 300px;
+	height: 100%;
+	resize: none;
+	border: none;
+	background: white;
+	border-radius: 4px;
+	padding: 12px;
+	box-sizing: border-box;
+}
+section#myinfo_wrap {
+	width: 100%;
+	min-height: 300px;
+}
+ul#myinfo {
+	width: 95%;
+	height: auto;
+	display: flex;
+	flex-wrap: wrap;
+	flex-direction: column;
+	font: normal 18px/80px 'pretendard';
+	text-indent: 20px;
+	position: relative;
+	left: 20px;
+}
+ul#myinfo li {
+	width: 100%;
+	height: 80px;
+	display: flex;
+	flex-wrap: wrap;
+	flex-direction: row;
+}
+ul#myinfo li>p.myinfo_title {
+	width: 180px;
+}
+input.pw_edit {
+	width: 280px;
+	height: 40px;
+}
+input#mypage_confirm {
+	width: 80px;
+	height: 32px;
+	position: absolute;
+	right: 24px;
+	bottom: 12px;
+	border: 2px solid white;
+	border-radius: 8px;
+	box-sizing: border-box;
+	font: normal 16px/28px 'pretendard';
+}
+
+/* 프로필 및 회원정보 수정 스타일 시작 */
+/* 프로젝트 진행 내역 스타일 시작 */
+
+div#user_toggle_btn {
+	width: 200px;
+	height: 40px;
+	margin-bottom: 16px;
+}
+div#project_btn_wrap {
+	width: 460px;
+	height: 32px;
+	display:flex;
+	flex-wrap: wrap;
+	flex-direction: row;
+	justify-content: space-between;
+	margin-bottom: 12px;
+}
+button.project_btn {
+	width: 110px;
+	height: 24px;
+	border: none;
+	border-radius: 4px;
+	background: #c0c0c0;
+}
+div#project_content_wrap {
+	width:100%;
+	min-height:150px;
+}
+ul#project_content {
+	width: 100%;
+	height: auto;
+	display: flex;
+	flex-wrap: wrap;
+	flex-direction: column;
+	font: normal 16px/24px 'pretendard';
+	text-align: center;
+}
+ul#project_content>li {
+	width: 100%;
+	height: 30px;
+}
+ul#project_content>li:first-child {
+	border-bottom: 1px solid black;
+	font: bold 16px/24px 'pretendard';
+}
+ul.project_content_row {
+	display:flex;
+	flex-wrap:wrap;
+	flex-direction: row;
+	justify-content: space-between;
+}
+ul.project_content_row>li {
+	height: 24px;
+}
+div#mypage_btn_wrap {
+	width:100%;
+	height:auto;
+	margin-top: 24px;
+	display:flex;
+	flex-wrap:wrap;
+	flex-direction:row;
+	justify-content:center;	
+}

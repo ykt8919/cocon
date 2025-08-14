@@ -1,0 +1,16 @@
+@charset "UTF-8";
+h2.productlist_title {
+	text-align : center;	
+	margin:56px 0px;
+	font:600 28px/40px 'pretendard';
+}
+.productcard_wrap {
+	width:100%;
+	min-height: 700px;
+	display:flex;
+	justify-content:center;
+	margin-bottom:120px;
+}
+.productcard_list {
+	width:1200px;
+}

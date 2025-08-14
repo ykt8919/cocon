@@ -1,0 +1,159 @@
+@charset "UTF-8";
+/* 메인영역시작 */
+#contents_wrap {
+	width: 100%;
+	min-height: 700px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+#contents_wrap section {
+	width: 1200px;
+	margin-bottom: 140px;
+}
+
+.section_title {
+	font: 600 24px/40px 'pretendard';
+	color: black;
+	margin-bottom: 20px;
+}
+
+#contents_wrap section#intro_section {
+	padding: 168px 0px;
+	margin-bottom: 0px;
+}
+
+#intro_section h2 {
+	font: 600 28px/40px 'pretendard';
+	color: black;
+	margin-bottom: 28px;
+	text-align: center;
+}
+
+#intro_section p {
+	font: 600 24px 'pretendard';
+	color: black;
+	text-align: center;
+}
+
+#productmenu {
+	width: 332px;
+	height: 40px;
+	margin-bottom: 16px;
+}
+
+.productmenu_list {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	justify-content: space-between;
+}
+
+.productmenu_list li {
+	font: 600 16px/40px 'pretendard';
+	color: #52525B;
+}
+
+.productmenu_list li button {
+	all: unset;
+	appearance: none;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+}
+
+.productmenu_list li.selected {
+	color: black;
+}
+
+.productcard_list {
+	width: 100%;
+	min-height: 290px;
+	display: flex;
+	justify-content: space-between;
+	padding:0;
+}
+/* 후기영역 */
+.review_list {
+	width: 100%;
+	min-height: 260px;
+	display: grid;
+	grid-template-columns: repeat(2, 1fr); /* 2열 */
+	grid-template-rows: repeat(2, auto); /* 2행 */
+	column-gap: 24px; /* 좌우 간격 */
+	row-gap: 20px; /* 위아래 간격 */
+	padding: 0; /* 내부 여백 제거 */
+	margin: 0; /* 외부 여백 제거 */
+	box-sizing: border-box; /* 패딩, 보더 포함한 너비 계산 */
+}
+.review_list>div {
+	width: 100%;
+	height: 128px;
+	border:1px solid black;
+	border-radius:16px;
+	padding: 20px;
+	box-sizing:border-box;
+	font-family: 'Pretendard', sans-serif;
+	display:flex;
+	flex-direction:column;
+	justify-content:space-between;
+}
+.rv_title {
+  font-weight: 600; /* 세미볼드 */
+  font-size: 16px;
+  margin-bottom:8px;
+}
+.rv_content {
+  font-weight: 400; /* 레귤러 */
+  font-size: 14px;
+  margin-bottom:24px;
+}
+.rv_info {
+  display: flex;
+  justify-content: space-between; /* 좌우 끝에 배치 */
+  font-weight: 400;
+  font-size: 12px;
+  margin: 0;
+}
+/* 부트스트랩 */
+.card-body {
+  padding: 8px 8px !important;
+  position:relative;
+}
+.card_nname {
+	display: flex;
+	align-items: center; /* 수직 정가운데 정렬 */
+	gap: 8px; /* 이미지와 텍스트 사이 간격 */
+	font: 400 14px 'pretendard';
+	color: black;
+	margin-bottom:6px;
+}
+.profile_pic {
+	display: inline-block;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: black;
+}
+.card_title {
+	height:24px;
+	font: 500 16px/24px 'pretendard';
+	color: black;
+	margin-bottom:6px;
+}
+.field-badge {
+	background-color: #D7EBFF;
+	color: #0A74DA;
+	font: 400 14px 'pretendard';
+	padding: 4px 8px;
+	border: none;
+	border-radius: 20px;
+	display: inline-block;
+}
+.fav_btn {
+	 position:absolute;
+	 right:12px;
+	 top:12px;
+	 width:20px;
+	 height:20px;
+}

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="memberns">
+	<!-- member = cocon.model.Member -->
+	<!-- 조회할 때는 resultType이 필요 -->
+	<select id="select" parameterType="integer" resultType="member">
+		select * from member where memid=#{memid}
+	</select>
+	<select id="select_memid" parameterType="integer" resultType="member">
+		select * from member where memid=#{memid}
+	</select>
+	<select id="select_email" parameterType="string" resultType="member">
+		select * from member where email=#{email}
+	</select>
+	<select id="select_nname" parameterType="string" resultType="member">
+		select * from member where nname=#{nname}
+	</select>
+	<select id="getTotal" resultType="integer">
+		select count(*) from member
+	</select>
+	<select id="list" parameterType="map" resultType="member">
+		select * from member order by memid desc offset #{startRow} rows
+			fetch next #{rowPerPage} rows only
+	</select>
+	<!-- 입력/수정/삭제는 성공한 갯수 별도롤 resultType 필요없음 -->
+	<insert id="insert" parameterType="member">
+ 	<!-- memid; email; password; nname; developer_f; intro; regdate; deldate; del; profile_image_url; exper; -->
+		insert into member values
+		(sq_memid.nextval, #{email}, #{password}, #{nname}, #{developer_f},	#{intro}, sysdate, null, 'n', '', #{exper})
+	</insert>
+	<update id="update" parameterType="member">
+		update member 
+		   set nname       = #{nname}, 
+		       developer_f = #{developer_f},	
+		       intro       = #{intro},
+		       exper       = #{exper}
+         where email  = #{email}
+	</update>
+	<update id="delete" parameterType="string">
+		update member set del='y' where email  = #{email}
+	</update>
+</mapper>

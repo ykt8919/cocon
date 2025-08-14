@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="favoritens">
+	<select id="select" parameterType="favorite" resultType="favorite">
+		select * from favorite 
+		where  memid  = #{memid} 
+		and    prodno = #{prodno}
+	</select>
+	<select id="insert" parameterType="favorite">
+		insert into favorite 
+		values (sq_favno.nextval, #{memid }, #{prodno }, sysdate, null, 'n' ) 
+	</select>
+	<select id="updateInsteadOfInsert" parameterType="favorite">
+		update favorite
+		set    del     = 'n',
+		       regdate = sysdate,
+		       deldate = null
+		where  memid  = #{memid} 
+		and    prodno = #{prodno}
+	</select>
+	<select id="delete" parameterType="favorite">
+		update favorite
+		set    del     = 'y',
+		       deldate = sysdate
+		where  memid  = #{memid} 
+		and    prodno = #{prodno}
+	</select>
+	<select id="list" parameterType="map" resultType="review">
+		select a.*, b.nname, c.title
+		from   favorite  a,
+		       member    b,
+		       product   c
+		where  a.memid = #{memid }
+		and    b.memid = a.memid
+		and    c.prodno = a.prodno
+	</select>
+</mapper>

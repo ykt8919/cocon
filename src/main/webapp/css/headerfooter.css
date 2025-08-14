@@ -1,0 +1,137 @@
+@charset "UTF-8";
+/* 헤더영역 */
+#header_wrap {
+	width:100%;
+	height:192px;
+	position:relative;
+	left:0px;
+	top:0px;
+	display:flex;
+	justify-content:center;
+	box-shadow: 0px 2px 12px rgba(0,0,0,0.15);
+}
+#header_wrap header {
+	width:1200px;
+	height:100%;
+	position:relative;
+	left:0px;
+	top:0px;
+}
+#logo{
+	width:200px;
+	height:60px;
+	font: bold 42px 'pretendard';
+	text-align:center;
+	color:#1C1C1C;
+	position:absolute;
+	left:16px;
+	top:20px;
+}
+#loginmenu {
+	position:absolute;
+	right:16px;
+	top:42px;
+}
+.loginmenu_list li a {
+	color:#1C1C1C;
+	font:normal 20px 'pretendard';
+}
+#mainmenu {
+	width:100%;
+	height:92px;
+	position:absolute;
+	left:0px;
+	bottom:0px;
+	display:flex;
+	justify-content:center;
+	align-items:center;
+}
+.mainmenu_list {
+	width:87.33%;
+	background:white;
+	display:flex;
+	justify-content:space-between;
+}
+.mainmenu_list li {
+  position: relative;
+  padding-top: 8px;
+}
+.mainmenu_list li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 3px;
+  width: 0;
+  background-color: #0A74DA;
+  transform: translateX(-50%);
+  transition: width 0.5s ease;
+  border-radius: 1.5px;
+}
+.mainmenu_list li.selected::before {
+  width: 100%;
+}
+.mainmenu_list li a {
+	color:#1C1C1C;
+	font:normal 24px 'pretendard';
+}
+
+/* 하단영역시작 */
+#footer_wrap {
+	width:100%;
+/* 	height:132px; */
+	display:flex;
+	justify-content:center;
+	padding:32px 0px;
+	position:relative;
+}
+#footer_wrap::before {
+	display:block;
+	content:"";
+	width:1200px;
+	height:1px;
+	background:#ccc;
+	position:absolute;
+	left: 50%;
+	top:0px;
+	transform: translateX(-50%);
+}
+#help_btn {
+	width:112px;
+	height:52px;
+	background:#D7EBFF;
+	border:none;
+	border-radius:24px;
+	position:absolute;
+	left:42px;
+	bottom:36px;
+	font:normal 16px 'pretendard';
+	color:#0A74DA;
+	text-align:center;
+}
+#footer_wrap footer {
+	width:1200px;
+	height:100%;
+	display:flex;
+	flex-direction:column;
+	justify-content:center;
+	align-items:center;
+}
+#footermenu {
+	width:48.16%;
+}
+.footermenu_list {
+	width:100%;
+	display:flex;
+	justify-content:space-between;
+}
+.footermenu_list li a {
+	font:normal 14px 'pretendar';
+	color:#71717A;
+}
+footer p {
+	font:normal 12px 'pretendard';
+	color:#71717A;
+	margin:16px 0px;
+	text-align:center;
+}

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="projectns">
+	<!-- 조회할 때는 resultType이 필요 -->
+	<select id="select" parameterType="integer" resultType="project">
+		select a.*, b.nname, c.title, c.memid, d.nname
+		from   project a,
+		       member  b,           <!-- 구매자 -->
+		       product c,
+		       member  d            <!-- 개발자 -->
+		where  projno = #{projno}
+		and    b.memid = a.memid
+		and    c.prodno = a.prodno
+		and    d.memid = c.memid
+	</select>
+	<select id="getTotal" parameterType="integer" resultType="integer">
+		select count(1)
+		from   project a, 
+		       member  b 
+		where  b.memid = a.memid
+		and    a.field = decode(${field}, 0, a.field, to_char(${field}))
+	</select>
+	<select id="list" parameterType="map" resultType="project">
+		select a.*, b.nname, c.title, c.memid, d.nname
+		from   project a,
+		       member  b,           <!-- 구매자 -->
+		       product c,
+		       member  d            <!-- 개발자 -->
+		where  b.memid = a.memid
+		and    c.prono = a.prodno
+		and    d.memid = c.memid
+		order  by a.projno desc 
+		offset #{pastRow} rows	fetch next #{rowPerPage} rows only
+	</select>
+	<!-- 입력/수정/삭제는 성공한 갯수 별도롤 resultType 필요없음 -->
+	<insert id="insert" parameterType="project">
+        <!-- projno,           memid,   projno, revcon,   req_stts, req_st_dt, req_end_dt,  dev_stts, dev_st_dt, dev_end_dt, stdate, enddate, status -->
+		insert into project (projno, memid, prodno, revcon, req_stts, req_st_dt)
+		    values  (sq_projno.nextval,  #{memid}, #{prodno}, #{revcon}, '1', sysdate )
+		<!-- (sq_projno.nextval,  #{memid}, #{projno}, #{revcon}, ' ', null, null,                 ' ', null, null,               null, null, '0') -->
+	</insert>
+	<update id="update_req" parameterType="project">
+		update project 
+		set    revcon     = #{revcon}, 
+		       req_stts   = #{req_stts},
+		       req_st_dt  = decode(#{req_stts},'1',sysdate, req_st_dt),
+		       req_end_dt = decode(#{req_stts},'2',sysdate, req_end_dt),
+		       status     = #{status},
+		       stdate	  = #{stdate},
+		       enddate    = #{enddate}
+        where  projno = #{projno}
+	</update>
+	<update id="update_dev" parameterType="project">
+		update project 
+		set    dev_stts   = #{dev_stts},
+		       dev_st_dt  = decode(#{req_stts},'1',sysdate, dev_st_dt),
+		       dev_end_dt = decode(#{req_stts},'2',sysdate, dev_end_dt),
+		       status     = #{status},
+		       stdate	  = #{stdate},
+		       enddate    = #{enddate}
+        where  projno = #{projno}
+	</update>
+	<update id="delete" parameterType="integer">
+		update project 
+		set    status = '0' 
+		where  projno = #{projno}
+	</update>
+</mapper>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<decorators defaultdir="/decorator">	
+	<decorator name="main" page="view.jsp">
+		<pattern>/views/display/*</pattern>
+		<pattern>/views/display/mainmenu/*</pattern>
+		<pattern>/views/member/*</pattern>
+		<pattern>/views/product/*</pattern>
+	</decorator>	
+	<decorator name="mypage" page="view2.jsp">
+		<pattern>/views/mypage/*</pattern>
+	</decorator>
+	<!-- 아래 프로그램은 예외야 -->
+	<excludes>
+	</excludes>
+</decorators>
